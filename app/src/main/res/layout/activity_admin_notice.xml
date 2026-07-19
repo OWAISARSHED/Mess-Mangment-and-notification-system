@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Admin - Post Notice"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etNoticeTitle"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Notice Title"
+        android:inputType="textCapSentences"
+        android:background="@drawable/edittext_bg"
+        android:paddingHorizontal="16dp"
+        android:textColor="@color/text_dark"
+        android:textColorHint="#757575"/>
+
+    <EditText
+        android:id="@+id/etNoticeMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Notice Message"
+        android:inputType="textMultiLine"
+        android:minLines="5"
+        android:gravity="top"
+        android:background="@drawable/edittext_bg"
+        android:padding="16dp"
+        android:textColor="@color/text_dark"
+        android:textColorHint="#757575"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/btnPostNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Post Notice"
+        android:layout_marginTop="24dp"/>
+
+</LinearLayout>

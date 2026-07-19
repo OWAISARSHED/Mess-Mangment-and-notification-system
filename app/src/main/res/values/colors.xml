@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#D32F2F</color>
+    <color name="colorPrimaryDark">#B71C1C</color>
+    <color name="colorAccent">#1565C0</color>
+
+    <!-- Professional Button Colors - Changed to Deep Teal for better visibility and contrast -->
+    <color name="button_color">#00796B</color>
+    <color name="button_text_color">#FFFFFF</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray_light">#F5F5F5</color>
+    <color name="gray_dark">#1A1A1A</color>
+    <color name="text_dark">#212121</color>
+    <color name="text_light">#EEEEEE</color>
+
+    <color name="card_top">#C2185B</color>
+    <color name="card_bottom">#FFEB3B</color>
+</resources>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp">
+            <ImageView
+                android:id="@+id/ivAdminLogo"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:src="@drawable/logo"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/ivAdminLogo"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:text="Warden Dashboard"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/colorPrimary"/>
+            <ImageButton
+                android:id="@+id/btnAdminLogout"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:src="@android:drawable/ic_lock_power_off"
+                android:background="?attr/selectableItemBackgroundBorderless"/>
+        </RelativeLayout>
+
+        <!-- Weekly Overview Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Current Weekly Overview"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="@color/colorAccent"
+            android:layout_marginBottom="8dp"/>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
+
+            <TableLayout
+                android:id="@+id/tlWeeklyMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:stretchColumns="*"
+                android:background="#DDDDDD"
+                android:padding="1dp">
+
+                <!-- Header Row -->
+                <TableRow android:background="#333333" android:padding="8dp">
+                    <TextView android:text="Day" android:textColor="@color/white" android:textStyle="bold" android:padding="5dp" android:gravity="center"/>
+                    <TextView android:text="Breakfast" android:textColor="@color/white" android:textStyle="bold" android:padding="5dp" android:gravity="center"/>
+                    <TextView android:text="Lunch" android:textColor="@color/white" android:textStyle="bold" android:padding="5dp" android:gravity="center"/>
+                    <TextView android:text="Dinner" android:textColor="@color/white" android:textStyle="bold" android:padding="5dp" android:gravity="center"/>
+                </TableRow>
+
+                <!-- Dynamic rows will be added here or we can hardcode for 7 days -->
+                <!-- For now, I'll add IDs to rows to update them via code -->
+                <TableRow android:id="@+id/rowMon" android:background="@color/white" android:padding="5dp"><TextView android:text="Mon"/><TextView android:id="@+id/tvMonB"/><TextView android:id="@+id/tvMonL"/><TextView android:id="@+id/tvMonD"/></TableRow>
+                <TableRow android:id="@+id/rowTue" android:background="#F9F9F9" android:padding="5dp"><TextView android:text="Tue"/><TextView android:id="@+id/tvTueB"/><TextView android:id="@+id/tvTueL"/><TextView android:id="@+id/tvTueD"/></TableRow>
+                <TableRow android:id="@+id/rowWed" android:background="@color/white" android:padding="5dp"><TextView android:text="Wed"/><TextView android:id="@+id/tvWedB"/><TextView android:id="@+id/tvWedL"/><TextView android:id="@+id/tvWedD"/></TableRow>
+                <TableRow android:id="@+id/rowThu" android:background="#F9F9F9" android:padding="5dp"><TextView android:text="Thu"/><TextView android:id="@+id/tvThuB"/><TextView android:id="@+id/tvThuL"/><TextView android:id="@+id/tvThuD"/></TableRow>
+                <TableRow android:id="@+id/rowFri" android:background="@color/white" android:padding="5dp"><TextView android:text="Fri"/><TextView android:id="@+id/tvFriB"/><TextView android:id="@+id/tvFriL"/><TextView android:id="@+id/tvFriD"/></TableRow>
+                <TableRow android:id="@+id/rowSat" android:background="#F9F9F9" android:padding="5dp"><TextView android:text="Sat"/><TextView android:id="@+id/tvSatB"/><TextView android:id="@+id/tvSatL"/><TextView android:id="@+id/tvSatD"/></TableRow>
+                <TableRow android:id="@+id/rowSun" android:background="@color/white" android:padding="5dp"><TextView android:text="Sun"/><TextView android:id="@+id/tvSunB"/><TextView android:id="@+id/tvSunL"/><TextView android:id="@+id/tvSunD"/></TableRow>
+            </TableLayout>
+        </HorizontalScrollView>
+
+        <View android:layout_width="match_parent" android:layout_height="2dp" android:background="@color/gray_light" android:layout_marginBottom="16dp"/>
+
+        <!-- Update Form Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Update Menu Entry"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@color/colorPrimary"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Day to Update"
+            android:textStyle="bold"/>
+
+        <Spinner
+            android:id="@+id/spDaySelector"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/spinner_bg"
+            android:paddingStart="12dp"
+            android:paddingEnd="40dp"
+            android:spinnerMode="dropdown"/>
+
+        <!-- Breakfast -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Breakfast" android:textStyle="bold" android:textColor="@color/text_dark" android:layout_marginTop="8dp"/>
+        <EditText android:id="@+id/etBreakfastItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Items" android:background="@drawable/edittext_bg" android:padding="12dp" android:textColor="@color/text_dark" android:textColorHint="#757575" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etBreakfastTiming" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Timing" android:background="@drawable/edittext_bg" android:padding="12dp" android:textColor="@color/text_dark" android:textColorHint="#757575" android:layout_marginBottom="16dp"/>
+
+        <!-- Lunch -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lunch" android:textStyle="bold" android:textColor="@color/text_dark"/>
+        <EditText android:id="@+id/etLunchItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Items" android:background="@drawable/edittext_bg" android:padding="12dp" android:textColor="@color/text_dark" android:textColorHint="#757575" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etLunchTiming" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Timing" android:background="@drawable/edittext_bg" android:padding="12dp" android:textColor="@color/text_dark" android:textColorHint="#757575" android:layout_marginBottom="16dp"/>
+
+        <!-- Dinner -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dinner" android:textStyle="bold" android:textColor="@color/text_dark"/>
+        <EditText android:id="@+id/etDinnerItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Items" android:background="@drawable/edittext_bg" android:padding="12dp" android:textColor="@color/text_dark" android:textColorHint="#757575" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etDinnerTiming" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Timing" android:background="@drawable/edittext_bg" android:padding="12dp" android:textColor="@color/text_dark" android:textColorHint="#757575" android:layout_marginBottom="24dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hostel Status (Rooms/Seats)"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@color/colorPrimary"
+            android:layout_marginBottom="12dp"/>
+
+        <EditText
+            android:id="@+id/etTotalRooms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Total Rooms"
+            android:inputType="number"
+            android:background="@drawable/edittext_bg"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etAvailableSeats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Available Seats"
+            android:inputType="number"
+            android:background="@drawable/edittext_bg"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etWardenWhatsApp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Warden WhatsApp Number (e.g. 923001234567)"
+            android:inputType="phone"
+            android:background="@drawable/edittext_bg"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnSaveMenu"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="SAVE CHANGES"
+            android:backgroundTint="@color/colorPrimary"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            android:id="@+id/btnSetDefaultMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SET DEFAULT MENU (FROM IMAGE)"
+            android:backgroundTint="#455A64"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnGoToNotices"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="MANAGE NOTICES"
+            android:backgroundTint="@color/colorAccent"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Hidden button for full menu image if still needed, but table is better -->
+        <Button
+            android:id="@+id/btnAdminViewFullMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View Weekly Table Screen"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+</ScrollView>

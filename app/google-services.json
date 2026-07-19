@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "586525308305",
+    "project_id": "shanihostelapp",
+    "storage_bucket": "shanihostelapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:586525308305:android:9d4d5d190cbf986d85d630",
+        "android_client_info": {
+          "package_name": "com.example.shanihostelapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxYrabSfucN_VL12mOOLUyW45ngvZy4Mw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gray_light">
+
+    <LinearLayout
+        android:id="@+id/mainLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <ImageView
+                android:id="@+id/ivDashboardLogo"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:src="@drawable/logo" />
+
+            <Button
+                android:id="@+id/btnAdminLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:text="ADMIN"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:backgroundTint="@color/button_color"
+                android:textColor="@color/button_text_color"
+                android:padding="8dp"/>
+        </RelativeLayout>
+
+        <Switch
+            android:id="@+id/themeSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:text="Dark Mode"
+            android:textColor="@color/text_dark"
+            android:textStyle="bold"
+            android:thumbTint="@color/button_color"
+            android:trackTint="#BDBDBD"
+            android:layout_marginBottom="12dp"
+            android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/tvTodayHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TODAY'S MENU"
+            android:gravity="center"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorPrimary"
+            android:layout_marginBottom="16dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnViewFullMenu"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_weight="1"
+                android:text="WEEK MENU"
+                android:textStyle="bold"
+                android:backgroundTint="@color/button_color"
+                android:textColor="@color/button_text_color"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btnRoomInfo"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_weight="1"
+                android:text="ROOM INFO / SEATS"
+                android:textStyle="bold"
+                android:backgroundTint="@color/button_color"
+                android:textColor="@color/button_text_color"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:alignmentMode="alignMargins"
+            android:layout_marginBottom="16dp">
+
+            <!-- Breakfast Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="220dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="6dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2" android:background="@color/card_top">
+                        <ImageView android:layout_width="65dp" android:layout_height="65dp" android:layout_centerInParent="true" android:src="@drawable/ic_breakfast" />
+                    </RelativeLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/card_bottom" android:orientation="vertical" android:padding="6dp" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BREAKFAST" android:textStyle="bold" android:textSize="12sp" android:textColor="@color/text_dark" />
+                        <TextView android:id="@+id/tvBreakfastItems" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Loading..." android:textSize="10sp" android:maxLines="2" android:gravity="center" android:textColor="@color/text_dark" />
+                        <TextView android:id="@+id/tvBreakfastTiming" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="#D32F2F" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Lunch Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="220dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="6dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2" android:background="@color/card_top">
+                        <ImageView android:layout_width="65dp" android:layout_height="65dp" android:layout_centerInParent="true" android:src="@drawable/ic_lunch" />
+                    </RelativeLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/card_bottom" android:orientation="vertical" android:padding="6dp" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LUNCH" android:textStyle="bold" android:textSize="12sp" android:textColor="@color/text_dark" />
+                        <TextView android:id="@+id/tvLunchItems" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Loading..." android:textSize="10sp" android:maxLines="2" android:gravity="center" android:textColor="@color/text_dark" />
+                        <TextView android:id="@+id/tvLunchTiming" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="#D32F2F" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Dinner Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="220dp"
+                android:layout_columnWeight="1"
+                android:layout_margin="6dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="6dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2" android:background="@color/card_top">
+                        <ImageView android:layout_width="65dp" android:layout_height="65dp" android:layout_centerInParent="true" android:src="@drawable/ic_dinner" />
+                    </RelativeLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/card_bottom" android:orientation="vertical" android:padding="6dp" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DINNER" android:textStyle="bold" android:textSize="12sp" android:textColor="@color/text_dark" />
+                        <TextView android:id="@+id/tvDinnerItems" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Loading..." android:textSize="10sp" android:maxLines="2" android:gravity="center" android:textColor="@color/text_dark" />
+                        <TextView android:id="@+id/tvDinnerTiming" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="9sp" android:textColor="#D32F2F" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </GridLayout>
+
+        <Button
+            android:id="@+id/btnViewNotices"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="VIEW ALL NOTICES"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:backgroundTint="@color/button_color"
+            android:textColor="@color/button_text_color"
+            android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+</ScrollView>
