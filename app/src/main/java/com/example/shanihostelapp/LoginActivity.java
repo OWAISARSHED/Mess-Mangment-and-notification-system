@@ -62,7 +62,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void redirectUser(String email) {
-        if ("warden@shani.com".equals(email)) {
+        if (Config.ADMIN_EMAIL.equals(email)) {
             startActivity(new Intent(LoginActivity.this, AdminMenuActivity.class));
         } else {
             startActivity(new Intent(LoginActivity.this, StudentHomeActivity.class));

@@ -43,8 +43,9 @@ The app follows a **Serverless Architecture**. All data is synced instantly usin
     *   Create a collection `weekly_menu` with documents for each day.
     *   Create a collection `notices` for announcements.
     *   Create a collection `hostel_info` with a document `status` for room counts.
-4.  **Admin Login:**
-    *   Create a user in Firebase Auth with email `warden@shani.com` to access the Admin Dashboard.
+4.  **Admin Access:**
+    *   Create a user in Firebase Auth.
+    *   In the source code, update the admin email check to match your desired administrator email to grant access to the Admin Dashboard.
 
 ## 📄 Project Report
 A detailed project report for university submission (MAD Course) is included in the documentation folder.

@@ -38,7 +38,7 @@ public class AdminMenuActivity extends AppCompatActivity {
         setContentView(R.layout.activity_admin_menu);
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null || !"warden@shani.com".equals(user.getEmail())) {
+        if (user == null || !Config.ADMIN_EMAIL.equals(user.getEmail())) {
             finish();
             return;
         }

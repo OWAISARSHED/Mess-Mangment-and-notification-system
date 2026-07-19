@@ -98,7 +98,7 @@ public class StudentHomeActivity extends AppCompatActivity {
 
         btnAdminLogin.setOnClickListener(v -> {
             FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-            if (user != null && "warden@shani.com".equals(user.getEmail())) {
+            if (user != null && Config.ADMIN_EMAIL.equals(user.getEmail())) {
                 startActivity(new Intent(StudentHomeActivity.this, AdminMenuActivity.class));
             } else {
                 startActivity(new Intent(StudentHomeActivity.this, LoginActivity.class));
